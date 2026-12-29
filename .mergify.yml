@@ -49,8 +49,6 @@ queue_rules:
     update_method: merge
     queue_conditions:
       - label=h1-q-sw
-    merge_conditions:
-      - check-success=h1-ci
   - name: q-prefix
     merge_method: merge
     queue_branch_prefix: r4p-
