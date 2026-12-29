@@ -14,9 +14,15 @@ pull_request_rules:
   - name: h1 rebase
     conditions: ["label=h1-rebase"]
     actions: {rebase: {}}
+  - name: h1 squash
+    conditions: ["label=h1-squash"]
+    actions: {squash: {}}
   - name: h1 update as B
     conditions: ["label=h1-updateb"]
     actions: {update: {bot_account: yz1893740-spec}}
   - name: h1 rebase as B
     conditions: ["label=h1-rebaseb"]
     actions: {rebase: {bot_account: yz1893740-spec}}
+  - name: h1 squash as B
+    conditions: ["label=h1-squashb"]
+    actions: {squash: {bot_account: yz1893740-spec}}
