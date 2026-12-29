@@ -43,6 +43,19 @@ queue_rules:
     update_method: merge
     queue_conditions:
       - label=h1-q-auto
+  - name: q-sw
+    batch_size: 1
+    merge_method: merge
+    update_method: merge
+    queue_conditions:
+      - label=h1-q-sw
+    merge_conditions:
+      - check-success=h1-ci
+  - name: q-prefix
+    merge_method: merge
+    queue_branch_prefix: r4p-
+    queue_conditions:
+      - label=h1-never2
 
 merge_protections_settings:
   auto_merge_conditions:
@@ -85,3 +98,6 @@ pull_request_rules:
   - name: h1 queue ff
     conditions: ["label=h1-q-ff"]
     actions: {queue: {name: q-ff}}
+  - name: h1 queue sw
+    conditions: ["label=h1-q-sw"]
+    actions: {queue: {name: q-sw}}
