@@ -26,9 +26,3 @@ pull_request_rules:
   - name: h1 squash as B
     conditions: ["label=h1-squashb"]
     actions: {squash: {bot_account: yz1893740-spec}}
-  - name: h1 delete
-    conditions: ["label=h1-del", closed]
-    actions: {delete_head_branch: {}}
-  - name: h1 delete force
-    conditions: ["label=h1-delf", closed]
-    actions: {delete_head_branch: {force: true}}
